@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>De Aniversario · 5ª edición de Los Dumberos</title>
+  <meta name="description" content="Edición digital de la revista De Aniversario. Un año de viajes y promesas.">
+  <meta name="theme-color" content="#fbf6e6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✺</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Playfair+Display:ital,wght@0,800;0,900;1,500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/26-portada.jpg">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+
+  <!-- PORTADA -->
+  <header class="cover-wrap">
+    <div class="cover">
+      <img class="cover__img" src="img/26-portada.jpg" alt="Guadalupe y Sergio de la mano en la playa, bajo un cielo azul">
+      <div class="cover__top">
+        <p class="cover__edition">5ª EDICIÓN<br>DE LOS DUMBEROS<small>06/12/2026</small></p>
+        <p class="cover__tag">UN AÑO DE VIAJES<br>Y<br>PROMESAS</p>
+      </div>
+      <h1 class="cover__title"><span>De</span> Aniversario</h1>
+      <div class="cover__bottom">
+        <p class="cover__sub">Viajes y estilo de vida</p>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#carta">Edición digital <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <main>
+
+    <!-- CARTA / EDITORIAL -->
+    <section class="page" id="carta">
+      <div class="page__inner editorial">
+        <div>
+          <p class="kicker">Edición digital</p>
+          <h2 class="h-sans">Si estás leyendo esto,<br>has escaneado el QR</h2>
+        </div>
+        <div class="editorial__body">
+          <p>Bienvenida a la versión online de la revista. Aquí no hay límite de páginas, así que caben todas las fotos que no entraron en papel.</p>
+          <p>Esta es la última edición de la editorial <em>Los Novios</em>.</p>
+          <p class="kiosk">Ya a la venta en todos los kioskos</p>
+          <p class="sign">Sergio<br><span>Director editorial</span></p>
+        </div>
+
+        <dl class="masthead">
+          <div><dt>Editora en jefe</dt><dd>Guadalupe</dd></div>
+          <div><dt>Director editorial</dt><dd>Sergio</dd></div>
+          <div><dt>Colaboradores peludosos</dt><dd>Peladillas · Pipitas (que está en el cielo) · Pistacho · Melocotón</dd></div>
+          <div><dt>Editorial</dt><dd>La Dupla Love Bussines</dd></div>
+        </dl>
+      </div>
+      <span class="folio">02</span>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="page gallery" id="galeria" aria-roledescription="carrusel" aria-label="Momentos del año">
+      <div class="page__inner">
+        <div class="gallery__head">
+          <div>
+            <p class="kicker">Lo más destacado</p>
+            <h2 class="h-sans">Momentos<br>del año</h2>
+          </div>
+          <p class="counter" aria-live="polite"><span id="current">01</span> / <span id="total">00</span></p>
+        </div>
+
+        <nav class="chapters" aria-label="Secciones de la galería" id="chapters"></nav>
+      </div>
+
+      <div class="track" id="track" tabindex="0"></div>
+
+      <div class="page__inner gallery__controls">
+        <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+        <div class="arrows">
+          <button class="arrow" id="prev" aria-label="Foto anterior">←</button>
+          <button class="arrow" id="next" aria-label="Foto siguiente">→</button>
+        </div>
+      </div>
+      <span class="folio">03</span>
+    </section>
+
+    <!-- SOPA DE LETRAS -->
+    <section class="page wordsearch" id="sopa">
+      <div class="page__inner">
+        <p class="kicker">Pasatiempos · 5ª edición</p>
+        <h2 class="h-sans">Sopa de letras</h2>
+        <p class="lead">Encuentra las 24 palabras escondidas de esta edición. Arrastra el dedo de la primera letra a la última (o toca la primera y luego la última). Pueden estar en horizontal, vertical, diagonal… y al revés.</p>
+
+        <div class="ws">
+          <div class="ws__grid" id="wsGrid" role="grid" aria-label="Sopa de letras"></div>
+          <div class="ws__side">
+            <p class="ws__count"><span id="wsFound">0</span> / <span id="wsTotal">24</span></p>
+            <ul class="ws__list" id="wsList"></ul>
+            <p class="ws__done" id="wsDone" hidden>¡Completada! Suscripción de por vida activada ✺</p>
+            <button class="btn-line" id="wsReset" type="button">Empezar de nuevo</button>
+          </div>
+        </div>
+      </div>
+      <span class="folio">04</span>
+    </section>
+
+    <!-- HORÓSCOPO -->
+    <section class="page horo" id="horoscopo">
+      <div class="page__inner">
+        <p class="kicker">Astrología · 5ª edición</p>
+        <h2 class="h-sans">Horóscopo 2027</h2>
+        <p class="lead">Por defecto, la pareja de la revista: Cáncer y Libra. Cambia los signos y mira qué dicen los astros de cualquier mezcla.</p>
+
+        <div class="horo__pickers">
+          <div class="picker">
+            <p class="picker__label">Signo 1</p>
+            <div class="picker__grid" id="pickA"></div>
+          </div>
+          <div class="picker">
+            <p class="picker__label">Signo 2</p>
+            <div class="picker__grid" id="pickB"></div>
+          </div>
+        </div>
+
+        <div class="horo__cards">
+          <article class="zcard" id="cardA"></article>
+          <article class="zcard" id="cardB"></article>
+        </div>
+
+        <div class="compat" id="compat"></div>
+      </div>
+      <span class="folio">05</span>
+    </section>
+
+    <!-- PRÓXIMA EDICIÓN -->
+    <section class="page next" id="boda">
+      <div class="page__inner">
+        <p class="kicker">Próxima edición</p>
+        <h2 class="next__title">Los Casados</h2>
+        <p class="next__date">04 · 12 · 2027</p>
+        <p class="next__lead">La editorial cambia de nombre. Misma plantilla, mismo equipo, contrato indefinido.</p>
+
+        <div class="countdown" id="countdown" aria-live="off">
+          <div><span data-u="d">000</span><small>días</small></div>
+          <div><span data-u="h">00</span><small>horas</small></div>
+          <div><span data-u="m">00</span><small>min</small></div>
+          <div><span data-u="s">00</span><small>seg</small></div>
+        </div>
+
+        <p class="together">Juntos desde el 06.12.2021 · <strong id="together">0</strong> días</p>
+      </div>
+      <span class="folio">06</span>
+    </section>
+
+    <!-- SUSCRÍBETE -->
+    <section class="page subscribe">
+      <div class="page__inner subscribe__grid">
+        <img src="img/13-directora.jpg" alt="Guadalupe sonriendo en el pasillo con su mochila" loading="lazy">
+        <div>
+          <h2 class="h-sans">Suscríbete hoy mismo</h2>
+          <p>Cómo no te vas a suscribir a una revista teniendo a la directora tan guapa que tenemos.</p>
+          <ul class="perks">
+            <li>Abrazos a domicilio, sin gastos de envío</li>
+            <li>Actualización diaria</li>
+            <li>Permanencia: para siempre</li>
+          </ul>
+          <p class="url">HTTPS://BODA/DUMBITOS</p>
+          <svg class="sun" id="sun" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <span class="folio">07</span>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>La Dupla Love Bussines · 2021 → 2027</p>
+    <p>Te quiero hoy y siempre :)</p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox__close" id="lbClose" aria-label="Cerrar">×</button>
+    <img id="lbImg" alt="">
+    <p id="lbCap"></p>
+  </dialog>
+
+  <script src="script.js?v=3"></script>
+  <script src="juegos.js?v=3"></script>
+</body>
+</html>
